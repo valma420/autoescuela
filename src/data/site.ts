@@ -78,8 +78,9 @@ export const site = {
 
 export const developerCredit = {
   label: 'created by',
-  url: 'https://www.instagram.com/vnt.agencia/',
-  accessibleLabel: 'created by VNT — Instagram (se abre en otra pestaña)',
+  url: 'https://vntagencia.com/r/akdemia-autoescuela',
+  signatureId: 'akdemia-autoescuela',
+  accessibleLabel: 'Sitio web de VNT Agencia (abre en una nueva pestaña)',
 } as const;
 
 // ---------------------------------------------------------------------------
