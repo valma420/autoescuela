@@ -221,3 +221,11 @@ body {
     padding: 0;
   }
 }
+
+/* Solo para la ficha incrustada de VNT. No cambia cómo se usa el sitio real. */
+@media (forced-colors: none) {
+  html[data-vnt-preview] {
+    scrollbar-width: thin;
+    scrollbar-color: #554b63 #191320;
+  }
+}
