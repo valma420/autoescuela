@@ -5,6 +5,7 @@ import {
   NavigationControl,
   Popup,
   setWorkerUrl,
+  type ErrorEvent as MapErrorEvent,
   type MapLayerMouseEvent,
   type StyleSpecification,
 } from 'maplibre-gl';
@@ -102,7 +103,7 @@ const waitForStyle = (map: MapLibreMap): Promise<void> => {
       resolve();
     };
 
-    const handleError = (event: { error?: Error }) => {
+    const handleError = (event: MapErrorEvent) => {
       cleanup();
       reject(event.error ?? new Error('Map style failed to load'));
     };
@@ -141,7 +142,7 @@ const waitForCoverageLayer = (map: MapLibreMap): Promise<void> =>
       );
     };
 
-    const handleError = (event: { error?: Error; sourceId?: string }) => {
+    const handleError = (event: MapErrorEvent & { sourceId?: string }) => {
       if (event.sourceId !== sourceId) return;
       cleanup();
       reject(event.error ?? new Error('Coverage layer failed to load'));
